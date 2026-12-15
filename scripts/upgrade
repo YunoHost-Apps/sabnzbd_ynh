@@ -26,6 +26,13 @@ then
  mv "$data_dir/config.ini" "$install_dir/config.ini"
 fi
 
+# SABnzbd >= 5.2.0 rejects X-Forwarded-For headers from reverse proxies when verify_xff_header is 0
+if ynh_app_upgrading_from_version_before 5.2.0~ynh1 && [ -f "$install_dir/config.ini" ]
+then
+    ynh_replace --match="^verify_xff_header = 0" --replace="verify_xff_header = 1" --file="$install_dir/config.ini"
+    chown "$app:$app" "$install_dir/config.ini"
+fi
+
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
 #=================================================
