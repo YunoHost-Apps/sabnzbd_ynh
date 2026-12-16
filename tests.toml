@@ -19,4 +19,3 @@ test_format = 1.0
     # -------------------------------
     # Commits to test upgrade from
     # -------------------------------
-    test_upgrade_from.c2478c2ffe0d893ce70f8f59f59801f88edc2db4.name = "helpers v1"
